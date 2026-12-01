@@ -22,6 +22,11 @@ instance/
 .env.*
 !.env.example
 
+# Kubernetes credentials and kubeconfig files
+.kube/
+*.kubeconfig
+*-cluster.yaml
+
 # Testing and coverage
 .pytest_cache/
 .coverage

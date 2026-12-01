@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: socket-chess
-          image: chess-game:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/dominikrychta/chess_game:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 5000
