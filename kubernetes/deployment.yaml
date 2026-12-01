@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: socket-chess
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: socket-chess
+  template:
+    metadata:
+      labels:
+        app: socket-chess
+    spec:
+      containers:
+        - name: socket-chess
+          image: chess-game:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
