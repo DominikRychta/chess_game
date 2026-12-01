@@ -73,6 +73,26 @@ python test_e2e.py
 - Spectator seats once both colors are taken
 - Page-reload safe: your seat is restored via a localStorage token
 
+## Docker
+
+Build the Docker image:
+
+```bash
+docker build -t chess-game:latest .
+```
+
+Run the container:
+
+```bash
+docker run --rm -p 5000:5000 --name chess-game chess-game:latest
+```
+
+Open http://localhost:5000. Stop the container with:
+
+```bash
+docker stop chess-game
+```
+
 ## Kubernetes
 
 The app can be deployed to Kubernetes after it is containerized. A Kubernetes
