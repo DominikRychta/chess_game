@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess — 2 players, browser</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>♞</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="toast"></div>
+
+  <!-- lobby / share overlay -->
+  <div id="overlay">
+    <div id="panel">
+      <div class="logo">♞ <span>Socket Chess</span></div>
+
+      <section id="menu">
+        <input id="name" maxlength="20" placeholder="Your name" autocomplete="off">
+        <button id="btn-create" class="primary">Create game</button>
+        <div class="divider"><span>or join a friend</span></div>
+        <div class="row">
+          <input id="code" maxlength="4" placeholder="CODE" autocomplete="off">
+          <button id="btn-join">Join</button>
+        </div>
+      </section>
+
+      <section id="share" hidden>
+        <p class="hint">Share this code (or the link) with a friend:</p>
+        <div id="room-code" class="big-code">----</div>
+        <button id="btn-copy">Copy invite link</button>
+        <p class="hint waiting">Waiting for an opponent<span class="dots"></span></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- game -->
+  <main id="game" hidden>
+    <header>
+      <div id="room-label" title="Game code">♞ ----</div>
+      <div id="status">Connecting…</div>
+      <div id="spectators"></div>
+    </header>
+
+    <div id="layout">
+      <div id="board-wrap">
+        <div id="board"></div>
+        <div id="files"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div id="ranks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <aside id="sidebar">
+        <div class="player" id="p-black">
+          <div class="who"><i></i><b>Black</b><em class="caps"></em></div>
+        </div>
+
+        <div id="moves-card">
+          <table id="moves"><tbody></tbody></table>
+        </div>
+
+        <div class="player" id="p-white">
+          <div class="who"><i></i><b>White</b><em class="caps"></em></div>
+        </div>
+
+        <div id="controls">
+          <button id="btn-resign">Resign</button>
+          <button id="btn-rematch" class="primary" hidden>Rematch</button>
+          <button id="btn-leave">Leave</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/socket.io.min.js"></script>
+  <script src="/static/game.js"></script>
+</body>
+</html>
